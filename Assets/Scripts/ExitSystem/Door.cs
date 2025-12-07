@@ -38,6 +38,7 @@ namespace ZagroTest.ExitSystem
         {
             visual.SetActive(true);
             isOpen = true;
+            SoundManager.Instance.PlaySFX(SFXType.DoorOpen);
         }
 
         private void Close()
