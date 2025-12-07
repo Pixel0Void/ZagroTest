@@ -13,3 +13,7 @@ MonoBehaviour:
   m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::ZagroTest.Core.GameConfig
   PlayerSpeed: 5
+  ItemsToSpawn: 10
+  SpawnMin: {x: -10, y: -10}
+  SpawnMax: {x: 10, y: 10}
+  spawnableTypes: 010000000200000003000000

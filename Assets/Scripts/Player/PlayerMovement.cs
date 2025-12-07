@@ -19,7 +19,14 @@ namespace ZagroTest.Player
         private void FixedUpdate()
         {
             Vector2 dir = input.MoveInput.normalized;
-            rb.MovePosition(rb.position + dir * gameConfig.PlayerSpeed * Time.fixedDeltaTime);
+
+            Vector2 newPos = rb.position +
+                 dir * gameConfig.PlayerSpeed * Time.fixedDeltaTime;
+
+            newPos.x = Mathf.Clamp(newPos.x, gameConfig.SpawnMin.x, gameConfig.SpawnMax.x);
+            newPos.y = Mathf.Clamp(newPos.y, gameConfig.SpawnMin.y, gameConfig.SpawnMax.y);
+
+            rb.MovePosition(newPos);
         }
     }
 }
