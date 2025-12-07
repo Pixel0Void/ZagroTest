@@ -8,7 +8,8 @@ namespace ZagroTest.UI
     public class UIManager : MonoBehaviour
     {
         [SerializeField] private TMP_Text scoreText;
-        [SerializeField] private TMP_Text itemText;
+        [SerializeField] private TMP_Text lastItemText;
+        [SerializeField] private TMP_Text CollecteditemsCountText;
 
         private void OnEnable()
         {
@@ -20,10 +21,11 @@ namespace ZagroTest.UI
             GameManager.OnItemCollected -= UpdateUI;
         }
 
-        private void UpdateUI(ICollectable item)
+        private void UpdateUI(ICollectable item, int itemsCollected)
         {
             scoreText.text = "Score: " + GameManager.Instance.TotalScore;
-            itemText.text = "Last: " + item.ItemName;
+            lastItemText.text = "Last: " + item.ItemName;
+            CollecteditemsCountText.text = "Items Collected: " + itemsCollected;
         }
     }
 }

@@ -8,7 +8,7 @@ namespace ZagroTest.Core
     {
         public static GameManager Instance { get; private set; }
 
-        public static event Action<ICollectable> OnItemCollected;
+        public static event Action<ICollectable, int> OnItemCollected;
         public static event Action OnItemsCollected;
         public int TotalScore { get; private set; }
         public int ItemsCollected { get; private set; }
@@ -30,7 +30,7 @@ namespace ZagroTest.Core
             TotalScore += item.Score;
             ItemsCollected++;
 
-            OnItemCollected?.Invoke(item);
+            OnItemCollected?.Invoke(item, ItemsCollected);
             if(ItemsCollected >= config.ItemsToSpawn)
             {
                 OnItemsCollected?.Invoke();
