@@ -1,6 +1,8 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using ZagroTest.Core;
 using ZagroTest.ExitSystem;
 
 namespace ZagroTest.UI
@@ -8,6 +10,7 @@ namespace ZagroTest.UI
     public class WinPanelUI : MonoBehaviour
     {
         [SerializeField] private GameObject WinPanelObj;
+        [SerializeField] private TMP_Text totalScoreTxt;
         [SerializeField] private Button retryBtn;
 
 
@@ -28,7 +31,8 @@ namespace ZagroTest.UI
 
         private void TogglePanel()
         {
-            WinPanelObj.SetActive(!WinPanelObj.activeInHierarchy);
+            WinPanelObj.SetActive(true);
+            totalScoreTxt.text = GameManager.Instance.TotalScore.ToString();
         }
 
         private void OnRetryClicked()
