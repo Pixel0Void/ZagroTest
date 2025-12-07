@@ -35,6 +35,7 @@ namespace ZagroTest.Collectable
         {
             GameManager.Instance.AddItem(this);
             CollectablePool.Instance.Return(type, this);
+            SoundManager.Instance.PlaySFX(SFXType.Collect);
         }
     }
 }
